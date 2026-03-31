@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Edit Expense</h2>
+
+<form action="/update/{{expense[0]}}" method="post">
+    <label>Title:</label><br>
+    <input type="text" name="title" value="{{expense[2]}}" required><br>
+
+    <label>Amount:</label><br>
+    <input type="number" name="amount" value="{{expense[3]}}" required><br>
+
+    <label>Category:</label><br>
+    <input type="text" name="category" value="{{expense[4]}}" required><br>
+
+    <label>Date:</label><br>
+    <input type="date" name="date" value="{{expense[5]}}" required><br><br>
+
+    <button type="submit">Update</button>
+    <a href="/view"><button type="button">Cancel</button></a>
+</form>
+
+</body>
+</html>

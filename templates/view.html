@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Expenses</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>All Expenses</h2>
+    <div class="box">
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Amount (₹)</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+            {% if data|length == 0 %}
+            <tr>
+                <td colspan="5" style="text-align:center;">No expenses added yet.</td>
+            </tr>
+            {% else %}
+            {% for expense in data %}
+            <tr>
+                <td>{{ expense[2] }}</td>   <!-- Title -->
+                <td>{{ expense[3] }}</td>   <!-- Amount -->
+                <td>{{ expense[4] }}</td>   <!-- Category -->
+                <td>{{ expense[5] }}</td>   <!-- Date -->
+                <td>
+                    <a href="/edit/{{ expense[0] }}"><button class="action-btn edit-btn">Edit</button></a>
+                    <a href="/delete/{{ expense[0] }}"><button class="action-btn">Delete</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% endif %}
+        </table>
+    </div>
+    <a href="/dashboard"><button>Back to Dashboard</button></a>
+</div>
+
+</body>
+</html>
